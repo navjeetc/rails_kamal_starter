@@ -2,19 +2,19 @@
 service: myapp
 
 # Name of the container image.
-image: your-dockerhub-username/myapp
+image: navjeetc/myapp
 
 # Deploy to these servers.
 servers:
   web:
-    - YOUR_SERVER_IP
+    - 157.230.230.105
 
 # Enable SSL auto certification via Let's Encrypt
 proxy:
   ssl: true
   hosts:
-    - yourdomain.com
-    - www.yourdomain.com
+    - anakhsoft.com
+    - projects.anakhsoft.com
 
 # Credentials for your image host.
 # For Docker Hub, use:
@@ -31,7 +31,7 @@ proxy:
 #     - KAMAL_REGISTRY_PASSWORD
 
 registry:
-  username: your-dockerhub-username
+  username: navjeetc
   password:
     - KAMAL_REGISTRY_PASSWORD
 

@@ -43,8 +43,8 @@ Rails.application.configure do
   }
 
   # Canonical URLs for helpers, mailers, canonicals, and sitemap
-  config.action_controller.default_url_options = { host: "yourdomain.com", protocol: "https" }
-  config.action_mailer.default_url_options     = { host: "yourdomain.com", protocol: "https" }
+  config.action_controller.default_url_options = { host: "anakhsoft.com", protocol: "https" }
+  config.action_mailer.default_url_options     = { host: "anakhsoft.com", protocol: "https" }
 
   # Email delivery via Postmark
   config.action_mailer.raise_delivery_errors = true
@@ -53,11 +53,11 @@ Rails.application.configure do
     api_token: Rails.application.credentials.postmark_api_token
   }
   config.action_mailer.default_options = {
-    from: "noreply@yourdomain.com"
+    from: "noreply@anakhsoft.com"
   }
 
   # Permit apex + www (www is redirected to apex in routes)
   # Also allow health checks from Docker containers
-  config.hosts = [ "yourdomain.com", "www.yourdomain.com" ]
+  config.hosts = [ "anakhsoft.com", "www.anakhsoft.com", "projects.anakhsoft.com" ]
   config.host_authorization = { exclude: ->(req) { req.path == "/up" } }
 end
