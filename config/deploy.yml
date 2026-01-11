@@ -52,4 +52,4 @@ volumes:
 
 # Use a different ssh user than root
 ssh:
-  user: deploy
+  user: navjeetc
