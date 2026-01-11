@@ -1,0 +1,55 @@
+# Name of your application. Used to uniquely configure containers.
+service: myapp
+
+# Name of the container image.
+image: your-dockerhub-username/myapp
+
+# Deploy to these servers.
+servers:
+  web:
+    - YOUR_SERVER_IP
+
+# Enable SSL auto certification via Let's Encrypt
+proxy:
+  ssl: true
+  hosts:
+    - yourdomain.com
+    - www.yourdomain.com
+
+# Credentials for your image host.
+# For Docker Hub, use:
+# registry:
+#   username: your-dockerhub-username
+#   password:
+#     - KAMAL_REGISTRY_PASSWORD
+#
+# For DigitalOcean Container Registry, use:
+# registry:
+#   server: registry.digitalocean.com/your-registry-name
+#   username: your-do-username
+#   password:
+#     - KAMAL_REGISTRY_PASSWORD
+
+registry:
+  username: your-dockerhub-username
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# Configure builder setup.
+builder:
+  arch: amd64
+
+# Environment variables
+env:
+  clear:
+    RAILS_SERVE_STATIC_FILES: "true"
+  secret:
+    - RAILS_MASTER_KEY
+
+# Configure volumes for Active Storage persistence
+volumes:
+  - "storage:/rails/storage"
+
+# Use a different ssh user than root
+ssh:
+  user: deploy
