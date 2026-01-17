@@ -31,6 +31,7 @@ proxy:
 #     - KAMAL_REGISTRY_PASSWORD
 
 registry:
+  server: registry.digitalocean.com/anakhsoft
   username: navjeetc
   password:
     - KAMAL_REGISTRY_PASSWORD
