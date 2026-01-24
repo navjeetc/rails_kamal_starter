@@ -46,12 +46,9 @@ Rails.application.configure do
   config.action_controller.default_url_options = { host: "anakhsoft.com", protocol: "https" }
   config.action_mailer.default_url_options     = { host: "anakhsoft.com", protocol: "https" }
 
-  # Email delivery via Postmark
-  config.action_mailer.raise_delivery_errors = true
-  config.action_mailer.delivery_method = :postmark
-  config.action_mailer.postmark_settings = {
-    api_token: Rails.application.credentials.postmark_api_token
-  }
+  # Email delivery configuration
+  config.action_mailer.raise_delivery_errors = false
+  config.action_mailer.perform_caching = false
   config.action_mailer.default_options = {
     from: "noreply@anakhsoft.com"
   }
